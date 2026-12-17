@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kong Jun Le · Finance × AI × Markets</title>
+  <meta name="claude:search" content="A personal intro website you scroll through, with a warm 3D desk room, an avatar and a puppy. It moves from an introduction to interests, work and education, projects and contact details, with optional lo-fi music. A scroll-driven 3D portfolio." />
+  <meta name="description" content="Personal site — AI for better processes, trading, and always learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fredoka:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "lenis": "https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.mjs"
+      }
+    }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo" data-initials></div>
+      <div class="loader-bar"><span></span></div>
+      <p class="loader-text">Building your visit…</p>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <a href="#hero" class="logo" data-nav="hero" data-initials aria-label="Home"></a>
+    <nav class="nav-pill" aria-label="Sections">
+      <span class="nav-indicator"></span>
+      <a href="#about" data-nav="about">About</a>
+      <a href="#interests" data-nav="interests">Interests</a>
+      <a href="#journey" data-nav="journey">Journey</a>
+      <a href="#projects" data-nav="projects">Projects</a>
+      <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="top-actions">
+      <a class="btn-cta" href="#contact" data-nav="contact">Say hello</a>
+      <button class="sound-btn" id="soundBtn" aria-label="Turn sound on" aria-pressed="false">
+        <span class="bars"><i></i><i></i><i></i><i></i></span>
+      </button>
+      <div class="sound-hint" id="soundHint">Turn sound on ✦</div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. HERO -->
+    <section id="hero" class="sec hero">
+      <div class="hero-copy">
+        <p class="eyebrow" data-greeting></p>
+        <h1 class="hero-name"><span data-first></span><br /><span data-last></span></h1>
+        <div class="sticker" data-role></div>
+        <p class="hero-tagline" data-tagline></p>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span class="mouse"><i></i></span><span>scroll</span></div>
+    </section>
+
+    <!-- 2. ABOUT / SCAN -->
+    <section id="about" class="sec scan">
+      <div class="sticky">
+        <div class="scan-head">
+          <span class="mono">// identity scan</span>
+          <h2>Who am I?</h2>
+        </div>
+        <div class="scan-card c-id" data-at="0.22">
+          <span class="dot"></span>
+          <h3 data-fullname></h3>
+          <p class="mono small"><span class="pin">◉</span> <span data-location></span></p>
+          <p class="mono small ok">● <span data-status></span></p>
+        </div>
+        <div class="scan-card c-bio" data-at="0.5">
+          <span class="dot"></span>
+          <p class="mono" data-bio></p>
+        </div>
+        <div class="scan-card c-skills" data-at="0.78">
+          <span class="dot"></span>
+          <h4 class="mono">Core skills</h4>
+          <ul class="mono" data-skills></ul>
+        </div>
+        <div class="scan-counter mono"><span id="scanNum">000</span><small>% scanned</small></div>
+      </div>
+    </section>
+
+    <!-- 3. INTERESTS -->
+    <section id="interests" class="sec interests">
+      <div class="sticky">
+        <div class="int-progress" data-int-dots></div>
+        <div class="int-cards" data-int-cards></div>
+      </div>
+    </section>
+
+    <!-- 4. JOURNEY -->
+    <section id="journey" class="sec solid journey">
+      <div class="wrap">
+        <div class="sec-title"><span class="sticker small">So far</span><h2>My journey</h2></div>
+        <div class="journey-cols">
+          <div><h3 class="col-title">Work experience</h3><ol class="timeline" data-experience></ol></div>
+          <div><h3 class="col-title">Education &amp; awards</h3><ol class="timeline" data-education></ol></div>
+        </div>
+      </div>
+    </section>
+
+    <dialog class="modal" data-modal aria-labelledby="modalTitle" data-lenis-prevent>
+      <div class="modal-box">
+        <button type="button" class="modal-close" data-modal-close aria-label="Close">×</button>
+        <div data-modal-body></div>
+      </div>
+    </dialog>
+
+    <!-- 5. PROJECTS -->
+    <section id="projects" class="sec solid projects">
+      <div class="wrap">
+        <div class="sec-title"><span class="sticker small">Projects</span><h2>Selected work</h2></div>
+        <div class="grid" data-projects></div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACT -->
+    <section id="contact" class="sec contact">
+      <div class="contact-copy">
+        <h2>Let's have<br />a chat!</h2>
+        <p>Hiring, collaborating, or just want to swap trading ideas? My inbox is open.</p>
+        <a class="btn-cta big" data-email-link href="#">Say hello →</a>
+        <div class="socials" data-socials></div>
+      </div>
+    </section>
+
+    <footer class="solid footer">
+      <button class="to-top" data-to-top aria-label="Back to top">↑</button>
+      <p>Music & sounds generated live in your browser</p>
+      <p>3D avatar generated with AI (Tencent Hunyuan 3D)</p>
+      <p>© <span data-year></span> <span data-fullname></span></p>
+    </footer>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
